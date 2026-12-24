@@ -1,0 +1,15 @@
+.env*
+.git/
+node_modules/
+dist/
+tests/
+AUDIT.md
+.deployment-work/
+coverage/
+test-results/
+playwright-report/
+*.log
+*.pem
+*.key
+*.pfx
+.npmrc

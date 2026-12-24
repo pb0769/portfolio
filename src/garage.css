@@ -1,0 +1,76 @@
+/* Devicon glyphs used in the Garage backdrop. License in portfolio-license.txt. */
+@font-face {
+  font-family: "Garage icons";
+  src: url("./garage.woff") format("woff");
+  font-display: block;
+}
+.pit-setup-bg i {
+  font-family: "Garage icons";
+  font-style: normal;
+}
+.devicon-python-plain::before {
+  content: "\eb9c";
+}
+.devicon-ros-original::before {
+  content: "\edfb";
+}
+.devicon-pytorch-original::before {
+  content: "\eb9e";
+}
+.devicon-cplusplus-plain::before {
+  content: "\e99a";
+}
+.devicon-c-plain::before {
+  content: "\ee07";
+}
+.devicon-arduino-plain::before {
+  content: "\e92e";
+}
+.devicon-raspberrypi-plain::before {
+  content: "\ebb7";
+}
+.devicon-mysql-plain::before {
+  content: "\eafd";
+}
+.devicon-docker-plain::before {
+  content: "\e9c3";
+}
+.devicon-git-plain::before {
+  content: "\ea2d";
+}
+.devicon-githubactions-plain::before {
+  content: "\ed6b";
+}
+.devicon-googlecloud-plain::before {
+  content: "\ea38";
+}
+.devicon-azure-plain::before {
+  content: "\e93a";
+}
+.devicon-linux-plain::before {
+  content: "\eac9";
+}
+.devicon-pandas-plain::before {
+  content: "\eb5d";
+}
+.devicon-numpy-plain::before {
+  content: "\eb36";
+}
+.devicon-scikitlearn-plain::before {
+  content: "\ebf6";
+}
+.devicon-opencv-plain::before {
+  content: "\eb48";
+}
+.devicon-vscode-plain::before {
+  content: "\ec8e";
+}
+.devicon-javascript-plain::before {
+  content: "\ea81";
+}
+.devicon-vercel-original::before {
+  content: "\ec7d";
+}
+.devicon-bash-plain::before {
+  content: "\ed55";
+}

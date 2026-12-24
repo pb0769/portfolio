@@ -1,0 +1,145 @@
+import { useEffect, useRef, useState } from "react";
+import { NAV, RESUME_URL, TICKER } from "./content";
+import { goToSection, useScrollSpy } from "./hooks";
+import { ArrowIcon } from "./icons";
+
+const sectionIds = NAV.map((n) => n.id);
+
+export function PitNav({ active }: { active: boolean }) {
+  const current = useScrollSpy(sectionIds, active);
+  const [open, setOpen] = useState(false);
+
+  const burger = useRef<HTMLButtonElement>(null);
+  useEffect(() => {
+    function handleKey(event: KeyboardEvent) {
+      if (event.key === "Escape" && open) {
+        setOpen(false);
+        burger.current?.focus();
+      }
+    }
+    window.addEventListener("keydown", handleKey);
+    return () => window.removeEventListener("keydown", handleKey);
+  }, [open]);
+
+  function go(id: string) {
+    setOpen(false);
+    goToSection(id);
+  }
+
+  return (
+    <nav className="pit-nav" aria-label="Portfolio">
+      <div className="pit-nav-inner">
+        <button className="pit-brand" onClick={() => go("home")}>
+          <span className="pit-brand-num">
+            <span>44</span>
+          </span>
+          <span>PARTH</span>
+        </button>
+
+        <div className="pit-links">
+          {NAV.map((n, i) => (
+            <button
+              key={n.id}
+              className={`pit-link${current === n.id ? " active" : ""}`}
+              aria-current={current === n.id ? "location" : undefined}
+              onClick={() => go(n.id)}
+            >
+              <span className="idx">{String(i + 1).padStart(2, "0")}</span>
+              <span className="lbl">{n.label}</span>
+              <i className="br tl" />
+              <i className="br tr" />
+              <i className="br bl" />
+              <i className="br br" />
+            </button>
+          ))}
+        </div>
+
+        <a
+          className="pit-cta"
+          href={RESUME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <span className="key">R</span> Resume <ArrowIcon />
+        </a>
+
+        <button
+          className={`pit-burger${open ? " open" : ""}`}
+          ref={burger}
+          aria-controls="mobile-nav"
+          aria-label="Menu"
+          aria-expanded={open}
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span />
+          <span />
+          <span />
+        </button>
+      </div>
+
+      <div
+        id="mobile-nav"
+        inert={!open}
+        className={`pit-mobile${open ? " open" : ""}`}
+      >
+        {NAV.map((n, i) => (
+          <button
+            key={n.id}
+            className={`pit-mobile-link${current === n.id ? " active" : ""}`}
+            aria-current={current === n.id ? "location" : undefined}
+            onClick={() => go(n.id)}
+          >
+            <span className="idx mono">{String(i + 1).padStart(2, "0")}</span>
+            {n.label}
+          </button>
+        ))}
+        <a
+          className="pit-mobile-link"
+          href={RESUME_URL}
+          target="_blank"
+          rel="noopener noreferrer"
+          onClick={() => setOpen(false)}
+        >
+          <span className="idx mono">R</span> Resume
+        </a>
+      </div>
+    </nav>
+  );
+}
+
+export function Ticker() {
+  const items = [...TICKER, ...TICKER];
+  return (
+    <div className="pit-ticker">
+      <div className="pit-ticker-track">
+        {items.map((t, i) => (
+          <span
+            key={i}
+            aria-hidden={i >= TICKER.length}
+            className="pit-ticker-item"
+          >
+            {t} <span className="sep" />
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+export function Footer() {
+  return (
+    <footer className="pit-footer">
+      <div className="pit-checker" />
+      <div className="pit-footer-inner">
+        <div>
+          © 2026 · Parth Bansal ·{" "}
+          <span className="accent">Built at the limit</span>
+        </div>
+        <div>
+          Designed in India 🇮🇳 ·{" "}
+          <span className="accent">Lights out and away we go.</span>
+        </div>
+      </div>
+    </footer>
+  );
+}

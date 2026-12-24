@@ -1,0 +1,37 @@
+{
+  "name": "parthbansal_portfolio",
+  "version": "1.0.0",
+  "engines": { "node": "24.x" },
+  "description": "",
+  "scripts": {
+    "dev": "vite",
+    "start": "node --env-file-if-exists=.env.local server/index.ts",
+    "build": "tsc --noEmit && vite build",
+    "test": "npm run build && node --test tests/contact.mjs tests/navigation.mjs tests/vercel.mjs",
+    "preview": "vite preview"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^5.3.1",
+    "@fontsource-variable/outfit": "^5.3.1",
+    "@fontsource/bebas-neue": "^5.3.1",
+    "lucide-react": "^1.96.0",
+    "motion": "^15.0.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "sirv": "^3.0.2"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.5"
+  }
+}
