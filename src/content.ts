@@ -15,7 +15,7 @@ export const SOCIALS = {
   linkedin: "https://www.linkedin.com/in/parthbansal44/",
   leetcode: "https://leetcode.com/u/parthbansal0769/",
   email: "parthbansal0769@gmail.com",
-  phone: "+91 98XXXXXXXX",
+  phone: "+91 98877 02002",
 };
 
 export const HERO_META = [
@@ -34,9 +34,9 @@ export const ROLES = [
 
 // Edit this list to change the moving strip independently of the Garage.
 export const TICKER = [
+  "Docker",
+  "Git",
   "Python",
-  "C",
-  "C++",
   "JavaScript",
   "ROS 2 Humble",
   "Nav2",
@@ -45,9 +45,7 @@ export const TICKER = [
   "ESP32",
   "Raspberry Pi",
   "NVIDIA Jetson",
-  "Arduino",
-  "Docker",
-  "Git",
+  "Ferrari 🏎️",
 ];
 
 export const EXPERIENCES = [
@@ -256,6 +254,26 @@ export const PROJECTS = [
         href: "https://drive.google.com/file/d/1NOmIIjijDRRH28j_tcJ-dXJX4JbHzQ4N/view?usp=drive_link",
       },
       { label: "GitHub", href: "https://github.com/pb0769/DD-Robocon-2026-" },
+    ],
+  },
+  {
+    title: "Swarm Exploration & Autonomous Mapping",
+    cat: "Robotics · Autonomous Systems Project",
+    img: "/swarm-exploration.png",
+    sourcePreview: true,
+    alt: "Swarm project presentation showing the 2D exploration simulator",
+    desc: "Developed a two-robot autonomous exploration system using ROS 2 Humble and Gazebo, integrating independent SLAM, custom map merging, and dual Nav2 navigation stacks. Implemented frontier-based coordination and PPO-based exploration, achieving 21% faster mapping and 13% greater area coverage than the heuristic approach across 8 simulation trials.",
+    tech: ["ROS 2 Humble", "Gazebo Classic", "SLAM", "Nav2", "PPO", "Multi-Robot Systems"],
+    stats: [
+      { lbl: "Type", val: "Robotics / Autonomous Systems" },
+      { lbl: "Focus", val: "Swarm Exploration & Reinforcement Learning" },
+    ],
+    links: [
+      { label: "GitHub", href: "https://github.com/pb0769/Autonomous-Swarm-Exploration" },
+      {
+        label: "Watch Demo",
+        href: "https://raw.githubusercontent.com/pb0769/Autonomous-Swarm-Exploration/main/final-product/media/demo-videos/sim2d_ppo_vs_heuristic.gif",
+      },
     ],
   },
   {
